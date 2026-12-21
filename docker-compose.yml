@@ -1,0 +1,30 @@
+services:
+  frontend:
+    container_name: public
+    build:
+      context: ./public
+      dockerfile: Dockerfile
+    image: frontend-image
+    ports:
+      - "8080:3000"
+    networks:
+      - chat-app-network
+  backend:
+     container_name: server
+     build:
+       context: ./server
+       dockerfile: Dockerfile
+     image: backend-image
+     networks:
+       - chat-app-network
+  database:
+    container_name: database
+    image: mongo
+    networks:
+      - chat-app-network
+    volumes:
+     -  chat-app-volume:/data/db
+volumes:
+  chat-app-volume:
+networks:
+  chat-app-network:
