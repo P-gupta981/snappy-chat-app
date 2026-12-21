@@ -1,9 +1,12 @@
-FROM node:16-alpine
+FROM node:16
 
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-EXPOSE 5000
 
-CMD ["npm","start"]
+COPY ./package*.json ./
+
+RUN npm install
+
+COPY . .
+
+
+ENTRYPOINT ["npm", "start"]
