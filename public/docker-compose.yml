@@ -1,0 +1,47 @@
+services:
+  frontend:
+    container_name: public
+    image: frontend-image
+    build:
+      context: ./public
+      dockerfile: Dockerfile
+    ports:
+     - "8080:3000"
+    networks:
+      - app-chat-network
+  backend:
+   container_name: server
+   image: backend-image
+   build:
+     context: ./server
+     dockerfile: Dockerfile
+   networks:
+    - app-chat-network
+   environment:
+     MONGO_URL: ${URL}
+  nginx:
+   container_name: proxy
+   image: nginx:alpine
+   ports:
+    - "80:80"
+   networks:
+     - app-chat-network
+   volumes:
+     - ./nginx/default.conf:/etc/nginx/conf.d/dafault.conf:ro
+  Database:
+    container_name: database
+    image: mongo
+    environment:
+       MONGO_INIT_ROOT_USERNAME: ${USERNAME}
+       MONGO_INIT_ROOT_PASSWORD: ${PASSWORD}
+       MONGO_INIT_DATABASE: ${DATABASE}
+    volumes:
+      - app-chat-volume:/data/db
+    networks:
+      - app-chat-network
+volumes:
+  app-chat-volume:
+    name: app-chat-volume
+networks:
+  app-chat-network:
+   name: app-chat-network
