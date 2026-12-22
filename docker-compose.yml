@@ -17,14 +17,31 @@ services:
      image: backend-image
      networks:
        - chat-app-network
+     environment:
+       MONGO_URL:  ${URL}
+  nginx:
+    container_name: proxy
+    image:  nginx:alpine
+    ports:
+      -   "80:80"
+    networks: 
+      -  chat-app-network
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
   database:
     container_name: database
     image: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME:  ${USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD:  ${PASSWORD}
+      MONGO_INITDB_DATABASE: ${DATABASE}
     networks:
       - chat-app-network
     volumes:
      -  chat-app-volume:/data/db
 volumes:
   chat-app-volume:
+    name:  chat-app-volume 
 networks:
   chat-app-network:
+    name:  chat-app-network
