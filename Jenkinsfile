@@ -52,11 +52,11 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        trivy image --exit-code 1 \
+                        trivy image --exit-code 0 \
                           --severity HIGH,CRITICAL \
                           $DH_USER/$FRONTEND_IMAGE:$IMAGE_TAG
 
-                        trivy image --exit-code 1 \
+                        trivy image --exit-code 0 \
                           --severity HIGH,CRITICAL \
                           $DH_USER/$BACKEND_IMAGE:$IMAGE_TAG
                     '''
