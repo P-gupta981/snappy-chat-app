@@ -5,7 +5,7 @@ pipeline {
         FRONTEND_IMAGE = 'chat-app-frontend'
         BACKEND_IMAGE  = 'chat-app-backend'
 
-        DEPLOY_HOST = 'YOUR_DEPLOYMENT_EC2_PUBLIC_IP'
+        DEPLOY_HOST = 'credentials('deployment-host')'
         DEPLOY_USER = 'ubuntu'
         DEPLOY_DIR  = '/home/ubuntu/chat-app'
 
