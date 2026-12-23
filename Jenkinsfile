@@ -7,7 +7,7 @@ pipeline {
 
         DEPLOY_HOST = credentials('deployment-host')
         DEPLOY_USER = 'ubuntu'
-        DEPLOY_DIR  = '/home/ubuntu/chat-app'
+        DEPLOY_DIR  = '/home/ubuntu'
 
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
