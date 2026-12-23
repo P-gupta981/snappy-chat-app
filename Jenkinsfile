@@ -126,3 +126,7 @@ pipeline {
         }
 
         failure {
+            echo 'Pipeline failed. Check Jenkins console output.'
+        }
+    }
+}
